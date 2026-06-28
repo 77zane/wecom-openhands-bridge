@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+data/
+logs/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.log
+bridge.stdout.log
+bridge.stderr.log

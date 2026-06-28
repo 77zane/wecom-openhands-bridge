@@ -1,0 +1,19 @@
+services:
+  wecom2agent:
+    build: .
+    image: wecom2agent:latest
+    container_name: wecom2agent
+    env_file: .env
+    environment:
+      HTTP_PROXY: ${HTTP_PROXY:-http://host.docker.internal:7890}
+      HTTPS_PROXY: ${HTTPS_PROXY:-http://host.docker.internal:7890}
+      NO_PROXY: ${NO_PROXY:-localhost,127.0.0.1,10.0.0.0/8,host.docker.internal}
+      OPENHANDS_CONVERSATION_LOCALHOST_HOST: ${OPENHANDS_CONVERSATION_LOCALHOST_HOST:-host.docker.internal}
+    volumes:
+      - wecom2agent-data:/app/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+volumes:
+  wecom2agent-data:
